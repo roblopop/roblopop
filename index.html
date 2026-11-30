@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로블팝 — 조상환의 로블록스 채널</title>
+<meta name="description" content="레벨 1 뉴비가 16초 만에 전설이 되는 이야기. 로블록스 쇼츠와 인기 맵 공략 팁을 매주 화·목·일 저녁 7시에 올립니다.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08060f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="로블팝 — 조상환의 로블록스 채널">
+<meta property="og:description" content="16초 로블록스 스토리 쇼츠 · 인기 맵 공략 팁 · 매주 화·목·일 19:00">
+<meta property="og:url" content="https://qpal0930-oss.github.io/roblopop/">
+<meta property="og:image" content="https://qpal0930-oss.github.io/roblopop/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308060f'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%2300e5ff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23ff3d81'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23b6ff3d'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%237b5cff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* ─────────────────────────────── 기본 */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#08060f; --bg-2:#0d0a1c; --bg-3:#120e26;
+  --card:rgba(255,255,255,.045); --card-hi:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.10); --stroke-hi:rgba(255,255,255,.20);
+  --ink:#f6f5ff; --muted:#a9a6c4; --dim:#6f6b8c;
+  --cyan:#00e5ff; --pink:#ff3d81; --lime:#b6ff3d; --violet:#7b5cff;
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --shadow:0 24px 60px -20px rgba(0,0,0,.85);
+  --wrap:1180px;
+  --ease:cubic-bezier(.22,.8,.25,1);
+}
+html{scroll-behavior:smooth; scroll-padding-top:92px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.65; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  word-break:keep-all;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0; list-style:none}
+::selection{background:var(--cyan); color:#04121a}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px}
+
+body::before{ /* 격자 배경 */
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 78%);
+}
+.wrap{width:100%; max-width:var(--wrap); margin-inline:auto; padding-inline:24px; position:relative; z-index:1}
+.skip{position:absolute; left:-999px; top:0; background:var(--cyan); color:#04121a; padding:10px 16px; z-index:99; border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ─────────────────────────────── 버튼 */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:14px 24px; border-radius:999px; font-weight:700; font-size:15.5px;
+  letter-spacing:-.01em; transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, border-color .25s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),#6ef3ff 55%,var(--lime)); color:#04121a; box-shadow:0 10px 30px -10px rgba(0,229,255,.65)}
+.btn-primary:hover{box-shadow:0 16px 40px -12px rgba(0,229,255,.85)}
+.btn-ghost{border:1px solid var(--stroke-hi); background:rgba(255,255,255,.04); backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.34)}
+.btn-sm{padding:10px 18px; font-size:14px}
+
+/* ─────────────────────────────── 헤더 */
+.head{position:fixed; inset:0 0 auto; z-index:50; transition:background .3s, border-color .3s, backdrop-filter .3s; border-bottom:1px solid transparent}
+.head.scrolled{background:rgba(8,6,15,.82); backdrop-filter:blur(18px) saturate(140%); border-bottom-color:var(--stroke)}
+.head-in{display:flex; align-items:center; gap:20px; height:74px}
+.brand{display:flex; align-items:center; gap:11px; margin-right:auto}
+.brand-mark{
+  width:36px; height:36px; border-radius:11px; flex:none;
+  background:linear-gradient(140deg,var(--cyan),var(--violet) 55%,var(--pink));
+  box-shadow:0 6px 18px -6px rgba(123,92,255,.9), inset 0 0 0 1px rgba(255,255,255,.25);
+  display:grid; place-items:center; font-size:17px;
+}
+.brand-txt{display:flex; flex-direction:column; line-height:1.15}
+.brand-txt b{font-size:16.5px; letter-spacing:-.02em}
+.brand-txt span{font-size:11.5px; color:var(--dim); letter-spacing:.02em}
+.nav{display:flex; align-items:center; gap:4px}
+.nav a{padding:9px 14px; border-radius:999px; font-size:14.5px; color:var(--muted); transition:color .2s, background .2s}
+.nav a:hover{color:var(--ink); background:rgba(255,255,255,.06)}
+.burger{display:none; width:42px; height:42px; border-radius:12px; border:1px solid var(--stroke); place-items:center; font-size:18px}
+
+/* ─────────────────────────────── 히어로 */
+.hero{position:relative; min-height:min(92svh,900px); display:flex; align-items:flex-end; padding:120px 0 72px; overflow:hidden}
+.hero-bg{position:absolute; inset:0; z-index:0}
+.hero-bg picture{position:absolute; inset:0; display:block}
+.hero-bg img{width:100%; height:100%; object-fit:cover; object-position:62% 45%; transform:scale(1.04); animation:heroIn 1.6s var(--ease) both}
+@keyframes heroIn{from{transform:scale(1.10); opacity:.4} to{transform:scale(1.04); opacity:1}}
+.hero-bg::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(90deg,rgba(8,6,15,.96) 0%,rgba(8,6,15,.86) 34%,rgba(8,6,15,.30) 62%,rgba(8,6,15,.55) 100%),
+    linear-gradient(0deg,var(--bg) 2%,rgba(8,6,15,.35) 40%,rgba(8,6,15,.15) 100%);
+}
+.hero-in{position:relative; z-index:1; max-width:660px}
+.eyebrow{display:inline-flex; align-items:center; gap:9px; font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan)}
+.eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(182,255,61,.16); animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(182,255,61,.16)} 50%{box-shadow:0 0 0 8px rgba(182,255,61,.04)}}
+.hero h1{
+  margin:22px 0 0; font-size:clamp(40px,6.4vw,74px); line-height:1.08; letter-spacing:-.045em; font-weight:800;
+  text-wrap:balance;
+}
+.hero h1 em{
+  font-style:normal; color:transparent;
+  background:linear-gradient(100deg,var(--cyan),#9df 40%,var(--pink) 90%);
+  -webkit-background-clip:text; background-clip:text;
+}
+.hero .lede{margin:22px 0 0; max-width:520px; color:#cfcde6; font-size:17px; line-height:1.7}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px}
+.hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:34px}
+.hero-chips li{
+  font-size:12.5px; font-weight:600; color:#d6d3ea; padding:7px 13px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); backdrop-filter:blur(6px);
+}
+.scroll-hint{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:1; color:var(--dim); font-size:11px; letter-spacing:.24em; display:flex; flex-direction:column; align-items:center; gap:8px}
+.scroll-hint::after{content:""; width:1px; height:34px; background:linear-gradient(var(--stroke-hi),transparent); animation:drop 2s infinite}
+@keyframes drop{0%{opacity:0; transform:scaleY(.3)} 40%{opacity:1} 100%{opacity:0; transform:scaleY(1)}}
+
+/* ─────────────────────────────── 티커 */
+.ticker{border-block:1px solid var(--stroke); background:rgba(255,255,255,.022); overflow:hidden; padding:15px 0}
+.ticker-track{display:flex; width:max-content; animation:marq 38s linear infinite}
+.ticker-group{display:flex; gap:34px; padding-right:34px}
+.ticker span{font-size:13.5px; font-weight:600; color:var(--muted); letter-spacing:.05em; white-space:nowrap; display:flex; align-items:center; gap:34px}
+.ticker span::after{content:"◆"; color:var(--violet); font-size:10px; opacity:.8}
+@keyframes marq{to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ─────────────────────────────── 섹션 공통 */
+.section{padding:104px 0; position:relative}
+.section-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:42px}
+.section-head h2{font-size:clamp(27px,3.6vw,40px); line-height:1.2; letter-spacing:-.035em; margin-top:12px}
+.section-head p{color:var(--muted); font-size:15.5px; max-width:520px; margin-top:10px}
+.head-link{display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:700; color:var(--cyan); border-bottom:1px solid rgba(0,229,255,.35); padding-bottom:3px; transition:gap .2s}
+.head-link:hover{gap:12px}
+
+/* ─────────────────────────────── 최신 쇼츠 */
+.feature{display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:44px; align-items:start}
+.feature-media{
+  position:relative; border-radius:var(--r-l); overflow:hidden; background:#000; cursor:pointer;
+  border:1px solid var(--stroke); box-shadow:var(--shadow);
+  aspect-ratio:9/16; transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.feature-media:hover{transform:translateY(-6px); box-shadow:0 34px 70px -26px rgba(0,229,255,.45)}
+.feature-media img{width:100%; height:100%; object-fit:cover}
+.feature-media::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg,rgba(4,3,10,.55),transparent 42%)}
+.play{
+  position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:2;
+  width:74px; height:74px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(10,8,20,.55); border:1.5px solid rgba(255,255,255,.45); backdrop-filter:blur(10px);
+  transition:transform .3s var(--ease), background .3s;
+}
+.play::before{content:""; margin-left:4px; border-style:solid; border-width:12px 0 12px 20px; border-color:transparent transparent transparent #fff}
+.feature-media:hover .play{transform:scale(1.08); background:rgba(0,229,255,.85); border-color:transparent}
+.feature-media:hover .play::before{border-left-color:#04121a}
+.badge{position:absolute; top:14px; left:14px; z-index:2; font-size:11px; font-weight:800; letter-spacing:.1em; padding:6px 10px; border-radius:8px; background:var(--pink); color:#fff; box-shadow:0 6px 16px -6px rgba(255,61,129,.9)}
+.dur{position:absolute; right:12px; bottom:12px; z-index:2; font-size:11.5px; font-weight:700; padding:4px 8px; border-radius:7px; background:rgba(0,0,0,.68); color:#fff}
+.feature-body{padding-top:6px}
+.feature-body h3{font-size:clamp(25px,3vw,34px); line-height:1.25; letter-spacing:-.035em; margin-top:14px}
+.feature-body > p{color:var(--muted); margin-top:14px; max-width:520px}
+.meta-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px}
+.meta-chips li{font-size:12.5px; color:#cfcde6; padding:6px 12px; border-radius:999px; border:1px solid var(--stroke); background:rgba(255,255,255,.04)}
+.feature-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+.upcoming{margin-top:44px; padding-top:26px; border-top:1px dashed var(--stroke)}
+.upcoming > p{font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+.up-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+.up-card{position:relative; border-radius:var(--r-m); overflow:hidden; border:1px solid var(--stroke); background:var(--bg-3); aspect-ratio:9/13; display:flex; flex-direction:column; justify-content:flex-end; padding:14px; isolation:isolate; transition:transform .3s var(--ease), border-color .3s}
+.up-card:hover{transform:translateY(-4px); border-color:var(--stroke-hi)}
+.up-card .glyph{position:absolute; inset:0; display:grid; place-items:center; font-size:46px; opacity:.9; z-index:-1; filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+.up-card b{font-size:13.5px; line-height:1.35; letter-spacing:-.02em}
+.up-card i{font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.12em; color:var(--dim); margin-bottom:6px}
+.g1{background:radial-gradient(120% 90% at 20% 0%,#2a1f5e,#0f0b22 70%)}
+.g2{background:radial-gradient(120% 90% at 80% 0%,#0d3d46,#0b1220 70%)}
+.g3{background:radial-gradient(120% 90% at 50% 0%,#4a1630,#160b16 70%)}
+
+/* ─────────────────────────────── 인기 맵 */
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin:-16px 0 32px}
+.chip{font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:999px; border:1px solid var(--stroke); color:var(--muted); background:rgba(255,255,255,.03); transition:.25s var(--ease)}
+.chip:hover{color:var(--ink); border-color:var(--stroke-hi)}
+.chip[aria-pressed="true"]{background:var(--ink); color:#08060f; border-color:var(--ink); font-weight:800}
+.map-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.map{position:relative; border-radius:var(--r-m); border:1px solid var(--stroke); background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022)); padding:24px 22px 22px; overflow:hidden; transition:transform .3s var(--ease), border-color .3s, background .3s}
+.map:hover{transform:translateY(-5px); border-color:var(--stroke-hi); background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03))}
+.map::before{content:""; position:absolute; inset:-1px -1px auto; height:2px; background:linear-gradient(90deg,transparent,var(--accent,var(--cyan)),transparent); opacity:.75}
+.map .top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.map .glyph{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:22px; background:rgba(255,255,255,.07); border:1px solid var(--stroke)}
+.map .genre{font-size:11.5px; font-weight:700; letter-spacing:.08em; color:var(--accent,var(--cyan)); text-transform:uppercase}
+.map h3{font-size:19px; letter-spacing:-.03em; margin-top:16px}
+.map h3 span{display:block; font-size:11.5px; font-weight:600; letter-spacing:.04em; color:var(--dim); margin-top:3px}
+.map p{font-size:14.5px; color:var(--muted); margin-top:12px; line-height:1.62}
+.diff{display:flex; align-items:center; gap:8px; margin-top:18px; font-size:11.5px; color:var(--dim); letter-spacing:.04em}
+.diff .bars{display:flex; gap:3px}
+.diff .bars i{width:14px; height:5px; border-radius:2px; background:rgba(255,255,255,.14)}
+.diff .bars i.on{background:var(--accent,var(--cyan))}
+.map.hide{display:none}
+
+/* ─────────────────────────────── 채널 소개 */
+.community{position:relative}
+.community::before{content:""; position:absolute; inset:0; z-index:0; background:radial-gradient(60% 60% at 12% 30%,rgba(123,92,255,.16),transparent 70%),radial-gradient(50% 50% at 90% 70%,rgba(0,229,255,.12),transparent 70%); pointer-events:none}
+.comm-grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:56px; align-items:center}
+.comm-grid h2{font-size:clamp(27px,3.6vw,40px); line-height:1.22; letter-spacing:-.035em; margin-top:12px}
+.comm-grid .body{color:var(--muted); margin-top:18px; max-width:520px}
+.values{display:grid; gap:14px; margin-top:30px}
+.values li{display:flex; gap:14px; align-items:flex-start}
+.values .num{flex:none; width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-size:12px; font-weight:800; color:#04121a; background:linear-gradient(135deg,var(--cyan),var(--lime))}
+.values b{display:block; font-size:15.5px; letter-spacing:-.02em}
+.values span{font-size:14px; color:var(--dim)}
+.sched{border:1px solid var(--stroke); border-radius:var(--r-l); background:rgba(255,255,255,.04); backdrop-filter:blur(10px); padding:28px; box-shadow:var(--shadow)}
+.sched h3{font-size:15px; letter-spacing:-.01em; display:flex; align-items:center; gap:9px}
+.sched h3::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--pink); box-shadow:0 0 0 4px rgba(255,61,129,.15)}
+.sched ul{margin-top:18px; display:grid; gap:2px}
+.sched li{display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.07); font-size:14.5px}
+.sched li:last-child{border-bottom:0}
+.sched li b{color:var(--muted); font-weight:600}
+.sched li span{font-weight:700; letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.sched .now{font-size:12.5px; color:var(--dim); margin-top:16px; display:flex; align-items:center; gap:8px}
+.sched .now i{width:6px; height:6px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px var(--lime)}
+.sched .btn{width:100%; margin-top:20px}
+
+/* ─────────────────────────────── 협업 */
+.collab-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:44px}
+.form-card{border:1px solid var(--stroke); border-radius:var(--r-l); background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); padding:28px}
+.field{display:grid; gap:7px; margin-bottom:16px}
+.field label{font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%; padding:13px 15px; border-radius:12px; background:rgba(6,5,14,.6);
+  border:1px solid var(--stroke); color:var(--ink); font:inherit; font-size:15px; transition:border-color .2s, box-shadow .2s;
+}
+.field textarea{resize:vertical; min-height:120px}
+.field input::placeholder,.field textarea::placeholder{color:#5c5878}
+.field select option{background:#0d0a1c; color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none; border-color:rgba(0,229,255,.6); box-shadow:0 0 0 3px rgba(0,229,255,.12)}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.form-note{font-size:12px; color:var(--dim); margin-top:12px; line-height:1.55}
+.contact-list{display:grid; gap:12px; margin-top:22px}
+.contact-list a{display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:14px; border:1px solid var(--stroke); background:rgba(255,255,255,.03); transition:.25s var(--ease)}
+.contact-list a:hover{transform:translateX(4px); border-color:var(--stroke-hi); background:rgba(255,255,255,.06)}
+.contact-list .ic{width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:16px; flex:none; background:rgba(255,255,255,.07); border:1px solid var(--stroke)}
+.contact-list b{display:block; font-size:14.5px}
+.contact-list span{font-size:12.5px; color:var(--dim)}
+
+/* ─────────────────────────────── 푸터 */
+.foot{border-top:1px solid var(--stroke); padding:52px 0 40px; background:linear-gradient(180deg,transparent,rgba(255,255,255,.02))}
+.foot-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:28px}
+.foot-nav{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:14px; color:var(--muted)}
+.foot-nav a:hover{color:var(--ink)}
+.foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.07); font-size:12.5px; color:var(--dim)}
+.foot-bottom p{max-width:640px; line-height:1.6}
+
+/* ─────────────────────────────── 영상 모달 */
+.modal{position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:24px; opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s}
+.modal.open{opacity:1; visibility:visible}
+.modal-back{position:absolute; inset:0; background:rgba(4,3,10,.86); backdrop-filter:blur(10px)}
+.modal-box{position:relative; z-index:1; width:min(420px,92vw); max-height:94svh; display:flex; flex-direction:column; transform:translateY(16px) scale(.97); transition:transform .35s var(--ease)}
+.modal.open .modal-box{transform:none}
+.modal-box video{width:100%; max-height:84svh; aspect-ratio:9/16; object-fit:contain; border-radius:18px; background:#000; box-shadow:0 40px 90px -30px #000; border:1px solid var(--stroke)}
+.modal-x{position:absolute; right:-6px; top:-46px; width:38px; height:38px; border-radius:50%; border:1px solid var(--stroke-hi); background:rgba(255,255,255,.08); display:grid; place-items:center; font-size:15px}
+.modal-cap{text-align:center; font-size:13px; color:var(--muted); margin-top:12px}
+
+/* ─────────────────────────────── 토스트 */
+.toast{position:fixed; left:50%; bottom:28px; translate:-50% 0; z-index:95; background:#f6f5ff; color:#08060f; font-size:14px; font-weight:700; padding:12px 20px; border-radius:999px; box-shadow:0 16px 40px -12px rgba(0,0,0,.8); opacity:0; transform:translateY(14px); pointer-events:none; transition:opacity .25s, transform .25s}
+.toast.show{opacity:1; transform:none}
+
+/* ─────────────────────────────── 등장 효과 */
+.reveal{transition:opacity .7s var(--ease), transform .7s var(--ease)}
+.js .reveal{opacity:0; transform:translateY(22px)}
+.js .reveal.in{opacity:1; transform:none}
+
+/* ─────────────────────────────── 장면 미리보기 */
+.scenes{margin-top:44px; padding-top:26px; border-top:1px dashed var(--stroke)}
+.scenes > p{font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+.scene-row{display:grid; grid-auto-flow:column; grid-auto-columns:176px; justify-content:center; gap:12px; margin-top:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; scrollbar-width:thin}
+.scene-btn{position:relative; display:block; padding:0; border-radius:14px; overflow:hidden; border:1px solid var(--stroke); scroll-snap-align:start; background:#000; transition:transform .3s var(--ease), border-color .3s, box-shadow .3s}
+.scene-btn:hover{transform:translateY(-4px); border-color:var(--stroke-hi); box-shadow:0 18px 36px -18px rgba(0,229,255,.5)}
+.scene-btn img{width:100%; aspect-ratio:9/16; object-fit:cover; opacity:.94}
+.scene-btn span{position:absolute; left:0; right:0; bottom:0; padding:22px 10px 9px; font-size:11.5px; font-weight:700; text-align:left; line-height:1.35; background:linear-gradient(0deg,rgba(4,3,10,.94),rgba(4,3,10,.55) 60%,transparent)}
+.scene-btn span b{color:var(--cyan); font-variant-numeric:tabular-nums; margin-right:5px; font-size:11px}
+
+/* ─────────────────────────────── 반응형 */
+@media (max-width:980px){
+  .feature{grid-template-columns:minmax(0,290px) minmax(0,1fr); gap:32px}
+  .map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comm-grid,.collab-grid{grid-template-columns:1fr; gap:36px}
+  .hero-bg::after{background:linear-gradient(0deg,var(--bg) 3%,rgba(8,6,15,.86) 30%,rgba(8,6,15,.52) 56%,rgba(8,6,15,.22) 100%)}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .scene-row{grid-auto-columns:142px; justify-content:start}
+  .head-in{height:64px}
+  .nav{
+    position:fixed; inset:64px 12px auto; flex-direction:column; align-items:stretch; gap:2px;
+    background:rgba(12,9,24,.97); border:1px solid var(--stroke); border-radius:18px; padding:10px;
+    box-shadow:var(--shadow); display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:13px 14px; font-size:15px}
+  .head .btn-sm{display:none}
+  .burger{display:grid}
+  .hero{min-height:100svh; padding:112px 0 56px}
+  .hero-bg img{object-position:50% 42%}
+  .hero .lede{font-size:15.5px}
+  .hero-cta .btn{flex:1 1 auto}
+  .hero-chips{margin-top:26px}
+  .section{padding:76px 0}
+  .feature{grid-template-columns:1fr; gap:26px}
+  .feature-media{max-width:330px; margin-inline:auto; width:100%}
+  .feature-body{text-align:left}
+  .up-list{gap:10px}
+  .up-card{padding:11px; aspect-ratio:auto; min-height:162px}
+  .up-card .glyph{font-size:38px}
+  .up-card b{font-size:12px}
+  .map-grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .foot-top{flex-direction:column}
+  .scroll-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="로블팝 홈">
+      <span class="brand-mark" aria-hidden="true">🧱</span>
+      <span class="brand-txt"><b>로블팝</b><span>조상환의 로블록스 채널</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#shorts">최신 쇼츠</a>
+      <a href="#maps">인기 맵 &amp; 팁</a>
+      <a href="#channel">채널 소개</a>
+      <a href="#collab">협업 문의</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" data-yt href="#shorts">채널 구독</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg">
+      <picture>
+        <source media="(max-width:760px)" srcset="assets/hero-mobile.jpg">
+        <img src="assets/hero.jpg" alt="네온 빛 도시를 내려다보는 로블록스 스타일 블록 캐릭터 두 명" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="wrap">
+      <div class="hero-in">
+        <p class="eyebrow"><span class="dot"></span>매주 화 · 목 · 일 19:00 업로드</p>
+        <h1>뉴비 한 명이<br><em>전설</em>이 되는 순간</h1>
+        <p class="lede">레벨 1 뉴비가 16초 만에 전설이 되는 이야기. 로블록스에서 실제로 벌어지는 순간들을 짧고 굵게 담아 올립니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shorts">최신 쇼츠 보기</a>
+          <a class="btn btn-ghost" data-yt href="#shorts">채널 구독하기</a>
+        </div>
+        <ul class="hero-chips">
+          <li>9:16 세로형</li>
+          <li>16초 스토리</li>
+          <li>무과금 플레이</li>
+          <li>초보 눈높이</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Tower of Hell</span><span>Doors</span><span>Blox Fruits</span><span>Adopt Me!</span>
+        <span>Brookhaven RP</span><span>Murder Mystery 2</span><span>Pet Simulator</span><span>Bloxburg</span>
+      </div>
+      <div class="ticker-group">
+        <span>Tower of Hell</span><span>Doors</span><span>Blox Fruits</span><span>Adopt Me!</span>
+        <span>Brookhaven RP</span><span>Murder Mystery 2</span><span>Pet Simulator</span><span>Bloxburg</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHORTS -->
+  <section class="section" id="shorts">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Latest shorts</p>
+          <h2>이번 주 쇼츠</h2>
+          <p>16초 안에 끝나는 로블록스 이야기. 재생 버튼을 누르면 바로 볼 수 있어요.</p>
+        </div>
+        <a class="head-link" data-shorts-tab href="#shorts">쇼츠 전체 보기 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-media" id="playFeature" role="button" tabindex="0" aria-label="EP.01 뉴비 도와줬더니 생긴 일 재생">
+          <img src="assets/featured.jpg" alt="노란 셔츠 뉴비 캐릭터가 무지개 오비 앞에서 머리를 긁적이는 장면, 상단에 '뉴비 도와줬더니 생긴 일' 자막" loading="lazy">
+          <span class="badge">NEW</span>
+          <span class="play" aria-hidden="true"></span>
+          <span class="dur">00:16</span>
+        </div>
+
+        <div class="feature-body">
+          <p class="eyebrow">EP.01 · 스토리</p>
+          <h3>뉴비 도와줬더니 생긴 일</h3>
+          <p>분명 레벨 1 뉴비였는데. 검 하나 건네줬을 뿐인데, 8초 만에 정체가 밝혀집니다. 마지막 반전은 진짜 소름.</p>
+          <ul class="meta-chips">
+            <li>#로블록스</li><li>#뉴비반전</li><li>#오비</li><li>16초</li><li>자막 포함</li>
+          </ul>
+          <div class="feature-row">
+            <button class="btn btn-primary" id="playBtn">▶ 바로 재생</button>
+            <a class="btn btn-ghost" data-shorts href="#shorts">유튜브에서 보기</a>
+          </div>
+
+          <div class="upcoming">
+            <p>다음 화 예고</p>
+            <ul class="up-list">
+              <li class="up-card g1"><span class="glyph" aria-hidden="true">🗼</span><i>EP.02</i><b>초보가 3분 만에 타워 정상 찍은 법</b></li>
+              <li class="up-card g2"><span class="glyph" aria-hidden="true">🐾</span><i>EP.03</i><b>100원으로 전설 펫 산 사연</b></li>
+              <li class="up-card g3"><span class="glyph" aria-hidden="true">🏠</span><i>EP.04</i><b>브룩헤이븐 하루 만에 집 구하기</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="scenes reveal">
+        <p>장면 미리보기 — 누르면 그 장면부터 재생</p>
+        <ul class="scene-row">
+          <li><button class="scene-btn" data-at="0" aria-label="0초, 뉴비 등장 장면부터 재생">
+            <img src="assets/short1.jpg" alt="무지개 오비 앞에서 머리를 긁적이는 노란 셔츠 뉴비" loading="lazy">
+            <span><b>0:00</b>뉴비 등장</span></button></li>
+          <li><button class="scene-btn" data-at="4" aria-label="4초, 검을 건네는 장면부터 재생">
+            <img src="assets/short2.jpg" alt="초록 후드 캐릭터가 노란 검을 뉴비에게 건네는 장면" loading="lazy">
+            <span><b>0:04</b>검 하나 건네고</span></button></li>
+          <li><button class="scene-btn" data-at="8" aria-label="8초, 반전 장면부터 재생">
+            <img src="assets/short3.jpg" alt="황금 갑옷과 날개를 두른 거대한 전설 캐릭터가 나타난 장면" loading="lazy">
+            <span><b>0:08</b>반전</span></button></li>
+          <li><button class="scene-btn" data-at="12" aria-label="12초, 엔딩 장면부터 재생">
+            <img src="assets/short4.jpg" alt="무지개 검을 들고 포디움에서 엄지척하는 두 캐릭터" loading="lazy">
+            <span><b>0:12</b>레전드 엔딩</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPS -->
+  <section class="section" id="maps">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Maps &amp; tips</p>
+          <h2>인기 맵 &amp; 한 줄 팁</h2>
+          <p>처음 들어가도 당황하지 않도록, 맵마다 딱 하나씩만 알려드립니다. 장르로 골라 보세요.</p>
+        </div>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="장르 필터">
+        <button class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="obby" aria-pressed="false">오비 · 파쿠르</button>
+        <button class="chip" data-filter="horror" aria-pressed="false">공포 · 추리</button>
+        <button class="chip" data-filter="rpg" aria-pressed="false">RPG · 수집</button>
+        <button class="chip" data-filter="life" aria-pressed="false">라이프 · 롤플레이</button>
+      </div>
+
+      <div class="map-grid" id="mapGrid">
+        <article class="map reveal" data-genre="obby" style="--accent:#00e5ff">
+          <div class="top"><span class="glyph" aria-hidden="true">🗼</span><span class="genre">Obby</span></div>
+          <h3>Tower of Hell<span>타워 오브 헬</span></h3>
+          <p>체크포인트에 도착하면 멈추지 말고 바로 다음 발판으로. 멈추면 뒤에서 오는 사람에게 밀려 떨어집니다.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        </article>
+
+        <article class="map reveal" data-genre="horror" style="--accent:#ff3d81">
+          <div class="top"><span class="glyph" aria-hidden="true">🚪</span><span class="genre">Horror</span></div>
+          <h3>Doors<span>도어즈</span></h3>
+          <p>문을 열기 전에 소리부터 들으세요. 열쇠는 방 오른쪽 벽부터 훑으면 대부분 나옵니다.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+        </article>
+
+        <article class="map reveal" data-genre="rpg" style="--accent:#b6ff3d">
+          <div class="top"><span class="glyph" aria-hidden="true">🍍</span><span class="genre">RPG</span></div>
+          <h3>Blox Fruits<span>블록스 프룻</span></h3>
+          <p>1~3레벨은 마을 퀘스트로만 올리세요. 배를 타기 전에는 반드시 저장을 해야 합니다.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+        </article>
+
+        <article class="map reveal" data-genre="life" style="--accent:#7b5cff">
+          <div class="top"><span class="glyph" aria-hidden="true">🐶</span><span class="genre">Life</span></div>
+          <h3>Adopt Me!<span>어답트 미</span></h3>
+          <p>이벤트 기간에만 나오는 펫부터 노리세요. 펫은 4마리까지만 들고 다닐 수 있으니 거래로 정리하는 게 이득입니다.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+        </article>
+
+        <article class="map reveal" data-genre="life" style="--accent:#ffb84d">
+          <div class="top"><span class="glyph" aria-hidden="true">🏡</span><span class="genre">Roleplay</span></div>
+          <h3>Brookhaven RP<span>브룩헤이븐</span></h3>
+          <p>집부터 사면 돈이 없습니다. 경찰·의사 알바로 초기 자금을 만든 다음 집을 사세요.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+        </article>
+
+        <article class="map reveal" data-genre="horror" style="--accent:#ff6b6b">
+          <div class="top"><span class="glyph" aria-hidden="true">🔪</span><span class="genre">Mystery</span></div>
+          <h3>Murder Mystery 2<span>머더 미스터리</span></h3>
+          <p>칼 소리가 들리면 바로 코너를 도세요. 서랍은 상대 시야 밖에서 열어야 총을 먼저 쥡니다.</p>
+          <div class="diff">난이도 <span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="section community" id="channel">
+    <div class="wrap">
+      <div class="comm-grid">
+        <div class="reveal">
+          <p class="eyebrow">About the channel</p>
+          <h2>뉴비 편에서 시작한 채널</h2>
+          <p class="body">처음 로블록스를 켰을 때, 어디로 가야 할지 몰라 30분을 서 있던 기억이 있습니다. 그때 누군가 손을 잡아줬으면 어땠을까 하는 마음으로 만들었습니다. 잘하는 사람의 플레이가 아니라, 이제 막 시작한 사람이 바로 따라 할 수 있는 것만 다룹니다.</p>
+          <ul class="values">
+            <li><span class="num">01</span><div><b>16초 안에 끝내기</b><span>늘어지지 않게, 한 편에 한 가지만.</span></div></li>
+            <li><span class="num">02</span><div><b>초보 눈높이로 말하기</b><span>용어는 풀어서, 순서는 번호로.</span></div></li>
+            <li><span class="num">03</span><div><b>과금 없이 즐기기</b><span>로벅스 안 써도 되는 방법만 소개합니다.</span></div></li>
+          </ul>
+        </div>
+
+        <aside class="sched reveal" aria-label="업로드 일정">
+          <h3>업로드 일정</h3>
+          <ul>
+            <li><b>화요일</b><span>쇼츠 · 스토리</span></li>
+            <li><b>목요일</b><span>쇼츠 · 맵 공략</span></li>
+            <li><b>일요일</b><span>인기 맵 리뷰</span></li>
+          </ul>
+          <p class="now"><i></i>저녁 7시에 맞춰 올라갑니다</p>
+          <a class="btn btn-primary" data-yt href="#shorts">구독하고 알림 받기</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLAB -->
+  <section class="section" id="collab">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Contact &amp; collab</p>
+          <h2>같이 만들 사람을 찾습니다</h2>
+          <p>맵 홍보, 영상 협업, 크리에이터 콜라보 모두 환영합니다. 아래 폼이나 채널 DM으로 편하게 연락 주세요.</p>
+        </div>
+      </div>
+
+      <div class="collab-grid">
+        <form class="form-card reveal" id="collabForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">이름 / 닉네임</label>
+              <input id="f-name" name="name" type="text" placeholder="로블록스 닉네임도 좋아요" required>
+            </div>
+            <div class="field">
+              <label for="f-contact">연락받을 이메일</label>
+              <input id="f-contact" name="contact" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-type">문의 유형</label>
+            <select id="f-type" name="type">
+              <option>영상 협업</option>
+              <option>맵 · 게임 홍보</option>
+              <option>광고 · 스폰서</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">내용</label>
+            <textarea id="f-msg" name="message" placeholder="어떤 이야기를 함께 하고 싶은지 적어주세요." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">문의 보내기</button>
+          <p class="form-note" id="formNote">보내기를 누르면 문의 내용이 복사됩니다. 채널 DM에 붙여넣어 보내주세요.</p>
+        </form>
+
+        <aside class="reveal" aria-label="연락 채널">
+          <h3 style="font-size:19px;letter-spacing:-.03em">바로 연락하기</h3>
+          <div class="contact-list">
+            <a data-yt href="#shorts">
+              <span class="ic" aria-hidden="true">▶</span>
+              <span><b>유튜브 채널 DM</b><span>가장 빠른 답장</span></span>
+            </a>
+            <a href="#collab" id="mailtoCard">
+              <span class="ic" aria-hidden="true">✉</span>
+              <span><b>이메일 문의</b><span>자료 첨부가 필요할 때</span></span>
+            </a>
+            <a data-discord href="#collab" hidden>
+              <span class="ic" aria-hidden="true">💬</span>
+              <span><b>디스코드</b><span>커뮤니티 채널</span></span>
+            </a>
+          </div>
+          <p class="form-note" style="margin-top:18px">영상에 쓰인 맵·게임 홍보 문의는 사전에 플레이 영상을 한 번 보내주시면 검토가 빠릅니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">🧱</span>
+        <span class="brand-txt"><b>로블팝</b><span>조상환의 로블록스 채널</span></span>
+      </a>
+      <nav class="foot-nav" aria-label="푸터 메뉴">
+        <a href="#shorts">최신 쇼츠</a>
+        <a href="#maps">인기 맵 &amp; 팁</a>
+        <a href="#channel">채널 소개</a>
+        <a href="#collab">협업 문의</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> 로블팝. 이 페이지는 Roblox Corporation과 공식 제휴 관계가 없는 개인 채널 페이지입니다. 게임 이름과 상표는 각 권리자에게 있습니다.</p>
+      <p>만든 사람 · 조상환</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 영상 모달 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="쇼츠 재생" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-box">
+    <button class="modal-x" data-close aria-label="닫기">✕</button>
+    <video id="player" controls playsinline preload="none" poster="assets/featured.jpg">
+      <source src="assets/shorts-01.mp4" type="video/mp4">
+      브라우저가 영상을 재생할 수 없습니다.
+    </video>
+    <p class="modal-cap">EP.01 뉴비 도와줬더니 생긴 일 · 16초</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   설정 — 실제 주소로 바꾸면 사이트 전체 링크가 한 번에 바뀝니다.
+   ───────────────────────────────────────────────────────────── */
+const CONFIG = {
+  youtube:   "https://www.youtube.com/@RobloPopKR",        // 채널 주소 (@핸들)
+  shortsTab: "https://www.youtube.com/@RobloPopKR/shorts", // 쇼츠 탭
+  shorts:    "https://youtube.com/shorts/b0WKWVeFJlw",     // EP.01 쇼츠 주소
+  email:     "",                                           // 협업 문의 메일 (비워두면 채널 DM 안내로 동작)
+  discord:   ""                                            // 비워두면 디스코드 항목이 숨겨집니다
+};
+
+(function () {
+  "use strict";
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* 채널 링크 일괄 적용 */
+  const linkOut = (sel, url) => {
+    if (!url || !url.trim()) return;
+    $$(sel).forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  };
+  linkOut("[data-yt]", CONFIG.youtube);
+  linkOut("[data-shorts-tab]", CONFIG.shortsTab);
+  linkOut("[data-shorts]", CONFIG.shorts);
+
+  const formNote = $("#formNote");
+  if (formNote) formNote.textContent = (CONFIG.email && CONFIG.email.trim())
+    ? "보내기를 누르면 메일 앱이 열립니다. 메일 앱이 없다면 내용이 복사되니 채널 DM에 붙여넣어 주세요."
+    : "보내기를 누르면 문의 내용이 복사됩니다. 채널 DM에 붙여넣어 보내주세요.";
+  if (CONFIG.discord && CONFIG.discord.trim()) {
+    const d = $("[data-discord]");
+    if (d) { d.hidden = false; d.href = CONFIG.discord; d.target = "_blank"; d.rel = "noopener"; }
+  }
+
+  /* 헤더 스크롤 상태 */
+  const head = $("#head");
+  const onScroll = () => head.classList.toggle("scrolled", window.scrollY > 24);
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+
+  /* 모바일 메뉴 */
+  const burger = $("#burger"), nav = $("#nav");
+  burger.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+    burger.textContent = open ? "✕" : "☰";
+  });
+  $$("#nav a").forEach(a => a.addEventListener("click", () => {
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.textContent = "☰";
+  }));
+
+  /* 등장 애니메이션 */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4 * 60) + "ms"; io.observe(el); });
+
+  /* 장르 필터 */
+  const chips = $$(".chip"), maps = $$("#mapGrid .map");
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    chips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    const f = chip.dataset.filter;
+    maps.forEach(m => m.classList.toggle("hide", f !== "all" && m.dataset.genre !== f));
+  }));
+
+  /* 토스트 */
+  let toastTimer;
+  const toastEl = $("#toast");
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  /* 영상 모달 */
+  const modal = $("#modal"), player = $("#player");
+  let lastFocus = null;
+  function openVideo(at = 0) {
+    lastFocus = document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    player.currentTime = at;
+    player.play().catch(() => {});
+    $(".modal-x").focus();
+  }
+  function closeVideo() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    player.pause();
+    if (lastFocus) lastFocus.focus();
+  }
+  $("#playBtn").addEventListener("click", () => openVideo(0));
+  const feature = $("#playFeature");
+  feature.addEventListener("click", () => openVideo(0));
+  feature.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVideo(0); }
+  });
+  $$(".scene-btn").forEach(btn => btn.addEventListener("click", () => openVideo(parseFloat(btn.dataset.at) || 0)));
+  $$("[data-close]").forEach(el => el.addEventListener("click", closeVideo));
+  addEventListener("keydown", e => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeVideo();
+  });
+
+  /* 협업 폼 */
+  const form = $("#collabForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#f-name").value.trim();
+    const contact = $("#f-contact").value.trim();
+    const type = $("#f-type").value;
+    const msg = $("#f-msg").value.trim();
+    if (!name || !contact || !msg) { toast("이름, 이메일, 내용을 모두 적어주세요."); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact)) { toast("이메일 주소 형식을 확인해 주세요."); return; }
+
+    const subject = "[협업 문의] " + type + " — " + name;
+    const body = "이름: " + name + "\n회신 이메일: " + contact + "\n문의 유형: " + type + "\n\n" + msg;
+    const hasEmail = !!(CONFIG.email && CONFIG.email.trim());
+    if (hasEmail) {
+      window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+    const plain = subject + "\n\n" + body;
+    const fail = () => toast(hasEmail ? "메일 앱에서 전송을 마무리해 주세요." : "채널 DM으로 문의 내용을 보내 주세요.");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(plain).then(
+        () => toast(hasEmail ? "메일 앱이 안 열리면, 복사된 내용을 채널 DM에 붙여넣어 주세요." : "문의 내용이 복사됐어요. 채널 DM에 붙여넣어 보내 주세요."),
+        fail
+      );
+    } else {
+      fail();
+    }
+  });
+
+  $("#mailtoCard").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#f-name").focus();
+    toast("아래 폼에 적고 '문의 보내기'를 눌러 주세요.");
+  });
+
+  $("#year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
